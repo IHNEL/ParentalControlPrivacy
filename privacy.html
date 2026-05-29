@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — Parental Control Chrome Extension</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --text: #1a1a1a;
+      --muted: #555;
+      --border: #ddd;
+      --bg: #fff;
+      --accent: #1a73e8;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --text: #e8e8e8;
+        --muted: #aaa;
+        --border: #444;
+        --bg: #121212;
+        --accent: #8ab4f8;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+    }
+    main {
+      max-width: 42rem;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+    h1 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 0.5rem; }
+    h2 { font-size: 1.15rem; margin: 2rem 0 0.75rem; }
+    p, li { margin: 0.5rem 0; }
+    ul { padding-left: 1.25rem; }
+    .meta { color: var(--muted); font-size: 0.95rem; margin-bottom: 2rem; }
+    a { color: var(--accent); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin: 1rem 0;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.5rem 0.65rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: color-mix(in srgb, var(--border) 35%, transparent); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Privacy Policy</h1>
+    <p class="meta">
+      <strong>Product:</strong> Parental Control (Chrome extension, Manifest V3)<br />
+      <strong>Effective date:</strong> 29 May 2026<br />
+      <strong>Applies to version:</strong> 0.1.0 and later store releases unless stated otherwise below.
+    </p>
+
+    <p>
+      This Privacy Policy describes how the <strong>Parental Control</strong> browser extension
+      (“Extension”, “we”, “our”) handles information when you install and use it.
+      The Extension is designed for parents or guardians to configure browsing rules on a
+      Chrome profile used by a child.
+    </p>
+
+    <h2>1. Summary</h2>
+    <ul>
+      <li>Settings and rules are stored <strong>locally on your device</strong> in Chrome extension storage.</li>
+      <li>We do <strong>not</strong> sell your personal information.</li>
+      <li>We do <strong>not</strong> operate a user account or upload browsing history to our servers in the current release.</li>
+      <li>The Extension reads page content only as needed to apply rules you configure (for example URLs, titles, or keywords).</li>
+    </ul>
+
+    <h2>2. Information the Extension processes</h2>
+
+    <h3>2.1 Data stored on your device</h3>
+    <p>The Extension uses <code>chrome.storage.local</code> to keep data on your computer, including:</p>
+    <ul>
+      <li><strong>Protection mode</strong> — whether Kid or Parental mode is active, and optional auto-lock duration.</li>
+      <li><strong>Passcode</strong> — a salted cryptographic hash of your parent passcode (not the passcode in plain text).</li>
+      <li><strong>Blocking rules</strong> — URLs to block, keyword lists, and “hide element” selectors you create.</li>
+      <li><strong>PIN lockout state</strong> — failed unlock attempt counters used to reduce brute-force guessing.</li>
+      <li><strong>Optional backup files</strong> — if you export rules to a JSON file, that file is saved where you choose on your device; we do not receive it unless you send it to someone yourself.</li>
+    </ul>
+
+    <h3>2.2 Data processed while you browse (Kid mode)</h3>
+    <p>
+      When Kid mode is active, the Extension enforces your rules. Depending on what you configured, it may process:
+    </p>
+    <ul>
+      <li><strong>Page URLs</strong> — to block sites or URLs that match your lists (including single-page app navigation).</li>
+      <li><strong>Page title and visible text</strong> — only if you enabled keyword rules that match in the title, body, or URL.</li>
+      <li><strong>Page structure (DOM)</strong> — only for hide rules you created (CSS/XPath selectors) or when a parent uses element-pick tools in Parental mode.</li>
+    </ul>
+    <p>
+      This processing happens in the browser to apply your settings. It is not used for advertising,
+      analytics, or building a profile sold to third parties.
+    </p>
+
+    <h3>2.3 Data we do not collect in the current release</h3>
+    <ul>
+      <li>No sign-in, email, or phone number collected by us.</li>
+      <li>No upload of browsing history, keystrokes, or full page snapshots to developer-operated servers.</li>
+      <li>No third-party analytics or advertising SDKs in the Extension source code.</li>
+    </ul>
+
+    <h2>3. Chrome permissions and why they are used</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Permission</th>
+          <th>Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>storage</code></td>
+          <td>Save mode, passcode hash, and rules locally on the device.</td>
+        </tr>
+        <tr>
+          <td><code>alarms</code></td>
+          <td>Automatically return to Kid mode after parent inactivity while Parental mode is unlocked.</td>
+        </tr>
+        <tr>
+          <td><code>contextMenus</code></td>
+          <td>Parent-only menu items to hide or unblock page elements when configuring rules.</td>
+        </tr>
+        <tr>
+          <td><code>declarativeNetRequest</code></td>
+          <td>Block configured URLs in Kid mode by redirecting main-frame navigations to a local blocked page.</td>
+        </tr>
+        <tr>
+          <td><code>webNavigation</code></td>
+          <td>Re-check rules after in-page (SPA) navigation and reset the parent auto-lock timer.</td>
+        </tr>
+        <tr>
+          <td>Host access (<code>&lt;all_urls&gt;</code>)</td>
+          <td>Apply parent-configured rules on sites the child may visit. Not used to harvest unrelated browsing data.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>4. Third parties</h2>
+    <p>
+      The Extension’s built-in blocked page may request fonts from
+      <a href="https://fonts.google.com/" rel="noopener noreferrer">Google Fonts</a>
+      when that page is shown. Google’s handling of such requests is governed by
+      <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google’s Privacy Policy</a>.
+    </p>
+    <p>
+      Websites you visit remain subject to those sites’ own policies. The Extension does not change
+      how those sites collect data independently of your rules.
+    </p>
+    <p>
+      Publishing and distribution of the Extension through the
+      <a href="https://chrome.google.com/webstore" rel="noopener noreferrer">Chrome Web Store</a>
+      is subject to Google’s policies as well.
+    </p>
+
+    <h2>5. Children</h2>
+    <p>
+      The Extension is intended to be installed and configured by a parent or legal guardian on a
+      Chrome profile they manage. Children should not know or share the parent passcode.
+      We do not knowingly collect personal information from children for our own purposes;
+      rule data is controlled by the parent on the local device.
+    </p>
+
+    <h2>6. Data retention and deletion</h2>
+    <ul>
+      <li>Local data remains until you remove the Extension, clear extension data in Chrome, or reset rules/passcode through the Extension UI.</li>
+      <li>Exported JSON backups are files you control; delete them from your device when no longer needed.</li>
+    </ul>
+
+    <h2>7. Security</h2>
+    <p>
+      Passcodes are stored as salted hashes. You are responsible for choosing a strong passcode and
+      keeping your Chrome profile secure. Uninstalling the Extension or clearing its storage removes
+      locally stored Extension data.
+    </p>
+
+    <h2>8. Future features</h2>
+    <p>
+      Optional cloud sync or online backup may be offered in a future version. If added, we will
+      update this policy and the Chrome Web Store listing before those features collect or transmit
+      data differently than described here.
+    </p>
+
+    <h2>9. Your choices</h2>
+    <ul>
+      <li>Use Parental mode only when configuring rules; Kid mode enforces restrictions.</li>
+      <li>Adjust or delete rules in the Extension options page.</li>
+      <li>Remove the Extension to stop all processing.</li>
+    </ul>
+
+    <h2>10. Changes to this policy</h2>
+    <p>
+      We may update this page when the Extension changes. The “Effective date” at the top will be
+      revised when we do. Continued use after an update means you accept the revised policy.
+    </p>
+
+    <h2>11. Contact</h2>
+    <p>
+      For privacy questions about this Extension, contact the developer through the
+      <strong>Support</strong> link on the Chrome Web Store listing, or open an issue in the
+      project repository where this policy is published.
+    </p>
+  </main>
+</body>
+</html>
